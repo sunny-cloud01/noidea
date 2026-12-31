@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Round 1 is now research-first. It collects demand signals before generating, then checks rivals and feasibility for every shortlisted idea. Previously it generated ideas first, ran 2-4 searches to attach links, and only looked at competitors in the deep dive
+- Ideas rated a red ocean, with no demand evidence, or not realistically buildable are cut. Round 1 shows up to 9 ideas instead of always 9, plus a short "Cut after research" list naming what killed each dropped idea
+- Each idea now has Evidence, Rivals (with `Open` / `Gap` and what they miss) and Buildable lines. Safe tier means people already pay for something close (or are forced to switch) and a sourced gap remains, not just "proven category"
+- `references/research.md` defines demand strength, crowding levels and feasibility checks, and adds Chinese-market queries. The Round 1 budget goes from 2-4 to about 30 searches, so Round 1 usually takes 5-15 minutes
+- Deep dives add demand evidence, rival pricing and complaints, and feasibility, and recommend dropping an idea if the gap turns out to be filled
+- When the user describes their own idea, Round 1 opens with a verdict on it and keeps every idea on the same goal, with at most one marked `[Adjacent]`
+- Each idea has a Caveat line with the strongest fact found against it, and survivors are cross-checked against every product found during the round
+- About 8 of the 30 searches are reserved for feasibility. An idea with an unconfirmed gap or dependency can't be Safe or a top pick
+- The scoring table adds Demand evidence and replaces Differentiation with Room vs rivals
+
 ### Fixed
 
 - `codex` now uses the documented `AGENTS.md` hierarchy (`~/.codex/AGENTS.md` for global installs); `gemini` now uses `GEMINI.md` / `~/.gemini/GEMINI.md`. Both preserve user content through the managed noidea marker block
