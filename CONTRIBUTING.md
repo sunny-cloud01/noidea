@@ -34,13 +34,14 @@ printf '# mine\n' > AGENTS.md                    # shared file with your own con
 cat AGENTS.md                                    # only '# mine' should remain
 ```
 
-Then invoke the skill in your agent with a vague prompt ("给我灵感", "what should I build") and check that it shows ideas before asking anything.
+Then invoke the skill in your agent with a vague prompt ("给我灵感", "what should I build") and check that it shows ideas before asking anything. With search available, also check that every idea has a demand link, named rivals with a stated gap, and a dependency you could really get. Try a crowded domain too ("a to-do app"): it should cut ideas, not pad the list. Then describe a half-formed idea of your own: the reply should open with a verdict on it, stay on that goal, and give every idea an honest caveat. Don't put your test prompt's subject into the rules as an example, or the test proves nothing.
 
 ## Guidelines
 
 - Keep the zero-input rule: no questions before ideas, at most one optional question after
 - Keep the two stages (Round 1 tiers, then deep dive)
-- Maintain the idea format: `[#] Name — Pain + Solution [Domain][Form][Time Window] [Sourced: <url> | Inferred]` plus a "for whom + trigger" line
+- Keep research before ideas: demand, rivals and feasibility are checked before an idea is shown
+- Maintain the idea format: `[#] Name — Pain + Solution [Domain][Form][Time Window] [Sourced: <url> | Inferred]` plus "for whom + trigger", evidence + why now, rivals + gap, buildable, caveat, and first-10 lines
 - Preserve both Chinese and English trigger phrases
 - Keep English and Chinese docs in sync
 - Never invent links, statistics or user counts

@@ -33,8 +33,10 @@ printf '# mine\n' > AGENTS.md && /path/to/noidea/install.sh -t agents -f && /pat
 - SKILL.md uses YAML frontmatter (`name`, `description`). Keep trigger phrases in both English and Chinese; the description is the trigger, so keep it specific
 - Zero-input rule: never ask questions before showing ideas. Infer a profile, state assumptions in one line
 - Ask at most ONE optional question, and only after Round 1
-- Two stages: Round 1 (9 ideas in Safe / Stretch / Wild tiers, 3 each) then Stage 2 deep dive. Don't collapse them
-- Idea format: `[#] Name — Pain + Solution [Domain][Form][Time Window] [Sourced: <url> | Inferred]` plus a "for whom + trigger" line
+- Two stages: Round 1 (up to 9 ideas in Safe / Stretch / Wild tiers, max 3 each) then Stage 2 deep dive. Don't collapse them
+- Research-first rule: demand signals come before ideas, and every idea shown has passed a rival check and a feasibility check. Red oceans are cut; show fewer ideas rather than pad the list. An unconfirmed gap or dependency can't be Safe or a top pick
+- Focused mode: when the user describes an idea, open with a verdict on it, and keep every idea on their core goal (at most one `[Adjacent]`)
+- Idea format: `[#] Name — Pain + Solution [Domain][Form][Time Window] [Sourced: <url> | Inferred]` plus "for whom + trigger", evidence + why now, rivals + gap, buildable, caveat, and first-10 lines
 - Progressive disclosure: put long material in `references/`, keep SKILL.md short. Any new reference file must be added to `REF_FILES` in install.sh
 - Bilingual support: Chinese input gets Chinese output, English gets English; update README.md and README_CN.md together
 - install.sh targets bash 3.2+ (macOS default). Prompts read from /dev/tty so `curl | bash` works
